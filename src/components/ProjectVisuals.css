@@ -392,3 +392,181 @@
     animation: none;
   }
 }
+
+/* ==================================================================
+   Phones: taller illustration canvases and readable label sizes
+   ================================================================== */
+/* Readable label sizes wherever the illustrations are single-column (phones and tablets). */
+@media (max-width: 1023px) {
+  .pv__note {
+    font-size: 0.7rem;
+  }
+  .tenants__core small,
+  .mlv__label,
+  .dash__top,
+  .dash__chat-head,
+  .dash__export {
+    font-size: 0.7rem;
+  }
+  .dash {
+    font-size: max(0.72rem, min(1.2vw, 0.8rem));
+  }
+}
+
+@media (max-width: 559px) {
+  .pv--tenants,
+  .pv--dashboard {
+    aspect-ratio: 1 / 1.08;
+  }
+
+  /* The stacked ML diagram sizes to its content instead of a fixed ratio. */
+  .pv--ml {
+    aspect-ratio: auto;
+    padding: 1.5rem 1.25rem 2.75rem;
+  }
+
+  /* Tenants */
+  .tenants {
+    inset: 6%;
+  }
+  .tenants__app {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.75rem;
+  }
+  .tenants__app--0,
+  .tenants__app--2 {
+    left: 25%;
+  }
+  .tenants__app--1,
+  .tenants__app--3 {
+    left: 75%;
+  }
+  .tenants__core {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.82rem;
+  }
+  .tenants__core small {
+    font-size: 0.7rem;
+  }
+
+  /* Dashboard */
+  .pv--dashboard {
+    padding: 6% 5%;
+  }
+  .dash {
+    grid-template-columns: 32% 1fr;
+    font-size: 0.72rem;
+  }
+  .dash__top,
+  .dash__chat-head {
+    font-size: 0.7rem;
+  }
+  .dash__export {
+    font-size: 0.7rem;
+  }
+
+  /* ML: stack the three stages vertically */
+  .mlv {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .mlv__card {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+  }
+  .mlv__card.is-active {
+    transform: translateX(4px);
+  }
+  .mlv__label {
+    font-size: 0.72rem;
+  }
+  .mlv__rows,
+  .mlv__trees {
+    grid-column: 1 / -1;
+  }
+  .mlv__trees {
+    max-height: 46px;
+  }
+  .mlv__card--out {
+    grid-template-columns: 1fr auto;
+    text-align: left;
+  }
+  .mlv__arrow {
+    flex: 0 0 14px;
+    width: 1px;
+    height: 14px;
+    align-self: center;
+  }
+  .mlv__arrow::after {
+    left: 0;
+    top: -40%;
+    width: 1px;
+    height: 40%;
+    animation-name: arrow-flow-down;
+  }
+}
+
+@keyframes arrow-flow-down {
+  to {
+    top: 100%;
+  }
+}
+@media (max-width: 559px) {
+  .pv--ml {
+    padding-bottom: 1.1rem;
+  }
+  /* In the stacked ML diagram the caption flows below the cards instead of floating over them. */
+  .pv--ml .pv__note {
+    position: static;
+    justify-self: end;
+    margin-top: 0.9rem;
+  }
+  .dash__chat-head {
+    display: block;
+  }
+  .dash__chat-head svg {
+    display: inline-block;
+    vertical-align: -1px;
+    margin-right: 0.25rem;
+  }
+  .dash__top .mono,
+  .dash__chat-head {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 559px) {
+  .dash {
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  }
+  .dash__main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem 0.7rem;
+  }
+  .dash__chat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash__bubble {
+    max-width: 100%;
+  }
+  .pv__note-extra {
+    display: none;
+  }
+}
+/* Tablets: visuals span the full column, so a wider ratio keeps them from dominating. */
+@media (min-width: 560px) and (max-width: 1023px) {
+  .pv {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 374px) {
+  .dash__chat-tech {
+    display: none;
+  }
+}

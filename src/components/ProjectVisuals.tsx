@@ -80,7 +80,7 @@ function DashboardVisual() {
         </aside>
         <div className="dash__main">
           <div className="dash__top">
-            <span className="mono">Attendance · this week</span>
+            <span className="mono">Attendance<span className="pv__note-extra"> · this week</span></span>
             <span className="dash__export">
               <Download size={12} aria-hidden="true" /> CSV
             </span>
@@ -99,7 +99,7 @@ function DashboardVisual() {
           </div>
           <div className="dash__chat">
             <span className="dash__chat-head mono">
-              <MessageSquare size={12} aria-hidden="true" /> Class chat · Socket.IO
+              <MessageSquare size={12} aria-hidden="true" /> Class chat<span className="dash__chat-tech"> · Socket.IO</span>
             </span>
             <m.span key={`a-${i}`} className="dash__bubble" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
               Assignment 3 is posted
@@ -156,7 +156,9 @@ function MLVisual() {
           <span className="mlv__result serif">Result</span>
         </div>
       </div>
-      <p className="pv__note mono">Illustration · Python · Scikit-learn</p>
+      <p className="pv__note mono">
+        Illustration<span className="pv__note-extra"> · Python · Scikit-learn</span>
+      </p>
     </div>
   );
 }

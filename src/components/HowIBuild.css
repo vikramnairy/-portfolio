@@ -429,3 +429,22 @@
     transform: translateY(-50%);
   }
 }
+
+@media (max-width: 559px) {
+  .stack-card {
+    margin: -3rem 0.5rem 0 0.75rem;
+    max-width: none;
+    padding: 1.1rem 1.1rem;
+  }
+  .stack-card li {
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+    gap: 0.6rem;
+    font-size: 0.86rem;
+  }
+  .stack-card li .mono::before {
+    width: 6px;
+  }
+  .how__image {
+    aspect-ratio: 4 / 3;
+  }
+}

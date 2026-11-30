@@ -132,8 +132,10 @@ export function Contact() {
               <Mail size={18} className="channel__icon" aria-hidden="true" />
               <div className="channel__body">
                 <p className="channel__label mono">Email</p>
-                <a className="channel__value" href={`mailto:${PERSONAL_INFO.contact.email}`}>
-                  {PERSONAL_INFO.contact.email}
+                <a className="channel__value channel__value--email" href={`mailto:${PERSONAL_INFO.contact.email}`}>
+                  {/* Allow a line break only after the @ on very narrow screens. */}
+                  {PERSONAL_INFO.contact.email.split('@')[0]}@<wbr />
+                  {PERSONAL_INFO.contact.email.split('@')[1]}
                 </a>
               </div>
               <button

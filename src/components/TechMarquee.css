@@ -1,12 +1,38 @@
 .marquee {
+  position: relative;
+  max-width: 100%;
   overflow: hidden;
+  contain: paint;
   padding: 1.35rem 0;
+}
+
+/* Soft edges (in the band's own colour) make the clipping read as intentional. */
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(28px, 8vw, 96px);
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(to right, var(--olive), transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(to left, var(--olive), transparent);
 }
 
 .marquee__track {
   display: flex;
   width: max-content;
   animation: marquee 48s linear infinite;
+  will-change: transform;
 }
 
 .marquee:hover .marquee__track {
@@ -45,5 +71,20 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
     animation: none;
+  }
+}
+
+@media (max-width: 559px) {
+  .marquee {
+    padding: 1rem 0;
+  }
+  .marquee__track {
+    animation-duration: 36s;
+  }
+  .marquee__item {
+    gap: 1.4rem;
+    padding-right: 1.4rem;
+    font-size: clamp(1.15rem, 5.2vw, 1.4rem);
+    line-height: 1.4;
   }
 }

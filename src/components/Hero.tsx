@@ -1,4 +1,4 @@
-import { Fragment, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowRight, Download } from 'lucide-react';
 import { EXPERIENCES, PERSONAL_INFO, PORTRAIT } from '../data/portfolioData';
@@ -18,37 +18,69 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.8, delay, ease },
 });
 
-/** Splits text into words that slide up from behind a mask. */
+/**
+ * Splits text into words that slide up from behind a mask.
+ * Emphasised words are kept together on their own line so a name never breaks mid-way.
+ */
 function MaskedWords({ text, delay = 0, emphasise = [] }: { text: string; delay?: number; emphasise?: string[] }) {
+  const words = text.split(' ');
+  const split = words.findIndex((w) => emphasise.includes(w));
+  const lines = split > 0 ? [words.slice(0, split), words.slice(split)] : [words];
+  let index = 0;
   return (
     <>
-      {text.split(' ').map((word, i) => (
-        <Fragment key={`${word}-${i}`}>
-          <span className="mask-word">
-            <m.span
-              className={emphasise.includes(word) ? 'mask-word__inner is-em' : 'mask-word__inner'}
-              initial={{ y: '110%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 1, delay: delay + i * 0.07, ease }}
-            >
-              {word}
-            </m.span>
-          </span>{' '}
-        </Fragment>
+      {lines.map((line, li) => (
+        <span key={li} className={li === lines.length - 1 && split > 0 ? 'hero__title-line hero__title-line--name' : 'hero__title-line'}>
+          {line.map((word, wi) => {
+            const i = index++;
+            return (
+              <Fragment key={`${word}-${i}`}>
+                <span className="mask-word">
+                  <m.span
+                    className={emphasise.includes(word) ? 'mask-word__inner is-em' : 'mask-word__inner'}
+                    initial={{ y: '110%' }}
+                    animate={{ y: '0%' }}
+                    transition={{ duration: 1, delay: delay + i * 0.07, ease }}
+                  >
+                    {word}
+                  </m.span>
+                </span>
+                {wi < line.length - 1 && ' '}
+              </Fragment>
+            );
+          })}
+          {li < lines.length - 1 && ' '}
+        </span>
       ))}
     </>
   );
 }
 
+/** True while the two-column desktop hero layout is active. */
+function useIsDesktopHero() {
+  const query = '(min-width: 1080px)';
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setMatches(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return matches;
+}
+
 export function Hero({ onOpenResume }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const isDesktop = useIsDesktopHero();
   const current = EXPERIENCES.find((e) => e.current);
 
-  // Gentle parallax: the portrait drifts slower than the page as the hero scrolls away.
+  // Gentle parallax on the desktop layout only: in the stacked mobile layout a drifting
+  // portrait would slide into the code card below it.
+  const parallax = isDesktop && !reduceMotion;
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 70]);
-  const shapeY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -50]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, parallax ? 70 : 0]);
+  const shapeY = useTransform(scrollYProgress, [0, 1], [0, parallax ? -50 : 0]);
 
   const srcSet = PORTRAIT.sources.map((s) => `${s.src} ${s.width}w`).join(', ');
 
@@ -132,7 +164,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                 animate={{ scale: 1 }}
                 transition={{ duration: 2, delay: 0.2, ease }}
               >
-                <source type="image/webp" srcSet={srcSet} sizes="(min-width: 1080px) 440px, (min-width: 640px) 60vw, 80vw" />
+                <source type="image/webp" srcSet={srcSet} sizes="(min-width: 1080px) 440px, (min-width: 640px) 380px, min(74vw, 320px)" />
                 <img
                   src={PORTRAIT.fallback}
                   width={PORTRAIT.width}

@@ -81,3 +81,26 @@
 .footer__back:hover {
   color: var(--bronze-light);
 }
+
+@media (max-width: 1023px) {
+  .footer__back {
+    min-height: 44px;
+  }
+  .footer__credits summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .footer__credits ul {
+    gap: 0.75rem;
+  }
+  .footer__credits li {
+    line-height: 1.8;
+  }
+}
+@media (max-width: 1023px) {
+  .footer__credits a {
+    display: inline-block;
+    padding: 0.2rem 0;
+  }
+}

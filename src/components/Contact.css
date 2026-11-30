@@ -226,3 +226,23 @@ a.channel:hover .channel__arrow {
     justify-self: stretch;
   }
 }
+
+@media (max-width: 959px) {
+  a.channel__value {
+    padding: 0.4rem 0;
+  }
+}
+
+@media (max-width: 559px) {
+  .channel {
+    gap: 0.9rem;
+    padding: 1.1rem 0;
+  }
+  .channel__value {
+    font-size: clamp(1.05rem, 4.8vw, 1.25rem);
+  }
+}
+.channel__value--email {
+  overflow-wrap: normal;
+  word-break: normal;
+}

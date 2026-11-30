@@ -270,34 +270,207 @@
   }
 }
 
-@media (max-width: 640px) {
+
+/* ==================================================================
+   Stacked layout (phones and tablets, below the two-column desktop hero)
+   Order: label, heading, headline, intro, portrait, code card, actions, links
+   ================================================================== */
+@media (max-width: 1079px) {
+  .hero {
+    min-height: 0;
+    padding: calc(var(--nav-height) + clamp(1.5rem, 6vw, 3rem)) 0 clamp(3rem, 10vw, 5rem);
+  }
+
+  .hero__inner {
+    gap: 0;
+  }
+
+  /* Let the text blocks and the visual share one grid so they can be re-ordered. */
+  .hero__content {
+    display: contents;
+  }
+
+  .hero__label {
+    order: 1;
+  }
+  .hero__title {
+    order: 2;
+  }
+  .hero__headline {
+    order: 3;
+  }
+  .hero__intro {
+    order: 4;
+    margin-bottom: 0;
+  }
   .hero__visual {
-    width: min(86%, 380px);
-    padding-bottom: 6rem;
+    order: 5;
   }
-  .hero__code {
-    left: -8%;
-    width: min(270px, 82vw);
+  .hero__actions {
+    order: 6;
   }
-  .portrait__badge {
-    width: 92px;
-    height: 92px;
-    right: -6%;
+  .hero__footer {
+    order: 7;
   }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 11.5vw, 5.6rem);
+    line-height: 1.02;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero__title-line {
+    display: block;
+  }
+
+  /* The name always stays on one line. */
+  .hero__title-line--name {
+    white-space: nowrap;
+  }
+
+  .hero__headline {
+    font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero__intro {
+    font-size: clamp(0.98rem, 3.9vw, 1.08rem);
+    line-height: 1.7;
+  }
+
+  /* ---- Portrait + code card ---- */
+  .hero__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: clamp(2.25rem, 8vw, 3.5rem) 0 0;
+    padding: 0;
+  }
+
+  .portrait {
+    width: min(74vw, 320px);
+  }
+
+  .portrait__shape {
+    top: 1.5rem;
+    right: auto;
+    left: 50%;
+    width: min(78vw, 340px);
+    transform: translateX(-28%);
+  }
+
+  .portrait__dot {
+    top: 0;
+    left: calc(50% - min(37vw, 160px) - 18px);
+    width: clamp(44px, 12vw, 64px);
+    height: clamp(44px, 12vw, 64px);
+  }
+
   .portrait__outline {
     transform: translate(10px, 10px);
   }
+
   .portrait__frame,
   .portrait__outline {
-    border-radius: 200px 200px 16px 16px;
+    border-radius: 999px 999px 16px 16px;
+  }
+
+  /* Badge sits on the arch's top-right shoulder, clear of the face. */
+  .portrait__badge {
+    top: -4%;
+    right: -9%;
+    width: clamp(78px, 21vw, 100px);
+    height: clamp(78px, 21vw, 100px);
+  }
+
+  .hero__code {
+    position: static;
+    width: min(100%, 360px);
+    margin-top: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .hero__code .code-card {
+    width: 100%;
+  }
+
+  /* ---- Actions ---- */
+  .hero__actions {
+    margin-top: clamp(2rem, 7vw, 2.75rem);
+  }
+
+  .hero__contact {
+    margin-left: 0.25rem;
+  }
+
+  .hero__footer {
+    margin-top: 2.25rem;
   }
 }
 
-@media (max-width: 420px) {
-  .hero__actions .btn {
-    flex: 1 1 100%;
+/* Phones: full-width stacked buttons, comfortable for thumbs. */
+@media (max-width: 559px) {
+  .hero__label {
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
   }
+
+  .hero__label::before {
+    display: none;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
   .hero__contact {
-    margin-left: 0;
+    align-self: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0;
+    background-position: 0 calc(100% - 10px);
+  }
+
+  .hero__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+  }
+
+  .hero__meta {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero__meta dd {
+    font-size: 0.95rem;
+  }
+}
+
+/* Small phones (320–374px) */
+@media (max-width: 374px) {
+  .hero__label {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Tablets: a slightly larger portrait while still stacked. */
+@media (min-width: 560px) and (max-width: 1079px) {
+  .portrait {
+    width: min(46vw, 380px);
+  }
+  .hero__code {
+    width: min(100%, 400px);
   }
 }

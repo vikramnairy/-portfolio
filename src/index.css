@@ -58,6 +58,9 @@
 
 html {
   color-scheme: light;
+  /* Belt and braces: nothing can make the page scroll sideways on mobile browsers. */
+  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -70,6 +73,7 @@ body {
   font-size: 1rem;
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -501,5 +505,16 @@ main:focus {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================================================================
+   Touch devices / narrow screens: comfortable tap targets
+   ================================================================== */
+@media (max-width: 1023px) {
+  .text-link {
+    min-height: 44px;
+    padding-bottom: 0;
+    background-position: 0 calc(100% - 10px);
   }
 }
