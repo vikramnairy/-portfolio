@@ -1,0 +1,71 @@
+.code-card {
+  width: min(100%, 330px);
+  border-radius: 16px;
+  background: var(--olive);
+  color: var(--on-olive);
+  box-shadow: 0 30px 60px -24px rgba(40, 41, 35, 0.55);
+  overflow: hidden;
+}
+
+.code-card__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--line-on-olive);
+}
+
+.code-card__bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(241, 236, 226, 0.22);
+}
+
+.code-card__bar p {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: var(--on-olive-muted);
+}
+
+.code-card__pre {
+  padding: 0.95rem 1.1rem 1.1rem;
+  min-height: 15.6em;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.tok-kw {
+  color: var(--bronze-light);
+}
+.tok-var {
+  color: #f1ece2;
+  font-weight: 600;
+}
+.tok-key {
+  color: #b9c4a7;
+}
+.tok-str {
+  color: #e8cfa8;
+}
+.tok-punc {
+  color: var(--on-olive-muted);
+}
+
+.code-card__caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  vertical-align: -0.18em;
+  background: var(--bronze-light);
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
