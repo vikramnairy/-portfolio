@@ -170,15 +170,19 @@ export const IMAGES = {
 
 export const PERSONAL_INFO = {
   name: 'Vikram Nairy',
-  title: 'Software Engineer · Full Stack Developer',
+  /** Professional headline, used in the hero, footer, resume and metadata. */
+  title: 'Software Engineer | Backend Development | Python | SQL',
+  headlineParts: ['Software Engineer', 'Backend Development', 'Python', 'SQL'],
   role: 'Full Stack Engineer',
-  heroLabel: 'Software Engineer / Full Stack Developer',
+  heroLabel: 'MCA · Full Stack Engineer at Shramic Networks',
   heroHeading: "Hello, I'm Vikram Nairy.",
-  heroHeadline: ['Designing experiences.', 'Building applications.', 'Solving real-world problems.'],
   heroIntro:
-    "I'm a Full Stack Engineer passionate about creating modern web applications, developing intuitive interfaces, engineering reliable APIs and exploring intelligent software solutions.",
+    'MCA graduate and Full Stack Engineer at Shramic Networks, building backend applications, REST APIs and database-driven systems. Experienced with Node.js, NestJS, TypeScript, Python and SQL, with project experience in machine learning and data processing. I enjoy solving real-world engineering problems and building reliable software systems.',
+  /** Resume summary: kept in step with the hero introduction. */
   summary:
-    'I build modern software applications, develop intuitive user experiences, engineer reliable backend systems and turn real-world problems into practical technology solutions.',
+    'MCA graduate and Full Stack Engineer at Shramic Networks, building backend applications, REST APIs and database-driven systems with Node.js, NestJS and TypeScript. Works with PostgreSQL, MySQL, MongoDB and Firebase Cloud Firestore, and has Python project experience in machine learning and data processing with XGBoost and Scikit-learn.',
+  /** Short pull quote for the About section. */
+  quote: 'I enjoy solving real-world engineering problems and building reliable software systems.',
   location: 'Bengaluru, Karnataka, India',
   /**
    * Set to a file in /public (for example '/Vikram_Nairy_Resume.pdf') to make the
@@ -192,21 +196,24 @@ export const PERSONAL_INFO = {
     githubHandle: 'vikramnairy',
     linkedin: 'https://www.linkedin.com/in/vikram-nairy-548806280',
     linkedinHandle: 'vikram-nairy-548806280',
+    /** This site. Shown in the generated resume header so the printed PDF links back here. */
+    portfolio: 'https://vikramnairy.vercel.app',
+    portfolioHandle: 'vikramnairy.vercel.app',
   },
   about: [
     'I am an MCA graduate from Bangalore Institute of Technology and a Full Stack Engineer at Shramic Networks, where I work on Shramic Krushi, a B2B workforce management platform for coffee estates in Karnataka.',
-    'My work runs across the stack. On the frontend I build React and Flutter clients. On the backend I write Node.js, NestJS and TypeScript services, design REST APIs, and handle authentication and role-based access. Underneath, I model data in PostgreSQL with Prisma, MongoDB and Firebase Cloud Firestore.',
-    'I also explore machine learning. My KCET Prediction Engine uses Python, XGBoost and Scikit-learn, from data preprocessing through model training and evaluation.',
-    'I keep my problem solving sharp by practising data structures and algorithms in Java and C++.',
+    'Most of my work is on the backend. I build Node.js, NestJS and TypeScript services, design REST APIs, and implement JWT authentication with role-based access control. I also write background jobs that run recovery and consistency checks.',
+    'I work closely with data. I integrate and model data in PostgreSQL with Prisma and in Firebase Cloud Firestore, and I have also worked with MySQL and MongoDB. The client side of the same products is built in React and Flutter.',
+    'With Python, I built the KCET Prediction Engine using XGBoost and Scikit-learn, covering data preprocessing, model training and evaluation. I am most interested in reliable backend systems and data-oriented applications, and I practise data structures and algorithms in Java and C++.',
   ],
   interests: [
-    'Frontend development',
     'Backend engineering',
     'REST API design',
-    'Database design',
+    'Database design & SQL',
+    'Python & data processing',
     'Authentication & access control',
     'Multi-tenant architecture',
-    'AI & machine learning',
+    'Machine learning',
     'Data structures & algorithms',
   ],
 };
@@ -229,10 +236,6 @@ export const EXPERIENCES: Experience[] = [
     },
     groups: [
       {
-        title: 'Frontend',
-        items: ['Full-stack product development', 'React and Flutter client applications'],
-      },
-      {
         title: 'Backend',
         items: [
           'Node.js, NestJS and TypeScript backend development',
@@ -249,11 +252,15 @@ export const EXPERIENCES: Experience[] = [
         ],
       },
       {
-        title: 'Data & quality',
+        title: 'Databases & testing',
         items: [
           'PostgreSQL, Prisma and Firebase Cloud Firestore integration',
           'Unit testing and Firebase Emulator integration testing',
         ],
+      },
+      {
+        title: 'Client applications',
+        items: ['React and Flutter client applications'],
       },
     ],
     alsoBuilding: {
@@ -263,7 +270,7 @@ export const EXPERIENCES: Experience[] = [
       points: ['Customer application', 'Owner application', 'Super Admin application', 'Public Menu application'],
       technologies: ['Node.js', 'TypeScript', 'Express 5', 'Prisma'],
     },
-    technologies: ['React', 'Flutter', 'Node.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Cloud Firestore', 'JWT'],
+    technologies: ['Node.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Cloud Firestore', 'JWT', 'React', 'Flutter'],
   },
   {
     id: 'infosys',
@@ -275,8 +282,8 @@ export const EXPERIENCES: Experience[] = [
       {
         title: 'Contributions',
         items: [
-          'Developed backend modules',
-          'Built CRUD APIs',
+          'Developed backend modules with Node.js and Express.js',
+          'Built CRUD APIs backed by MongoDB',
           'Implemented JWT-based route security',
           'Added Socket.IO messaging',
           'Worked on MongoDB query optimisation',
@@ -293,6 +300,26 @@ export const EXPERIENCES: Experience[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 'kcet',
+    name: 'KCET Prediction Engine',
+    subtitle: 'Python machine learning prediction system',
+    kind: 'Python · Machine learning',
+    status: 'Completed June 2026',
+    overview:
+      'A prediction system for KCET (Karnataka Common Entrance Test) built in Python with XGBoost and Scikit-learn, covering the full path from raw data to a prediction.',
+    problem: 'Turning KCET data into a data-driven prediction instead of guesswork.',
+    functionality: [
+      'Data preprocessing to prepare the input data for modelling',
+      'Model training with XGBoost',
+      'Model evaluation with Scikit-learn',
+      'Prediction workflow from new input to result',
+    ],
+    contribution: 'Built the data preprocessing, model training, evaluation and prediction workflow.',
+    technologies: ['Python', 'XGBoost', 'Scikit-learn'],
+    visual: 'ml',
+    linkNote: 'No public repository or demo linked.',
+  },
+  {
     id: 'shramic-krushi',
     name: 'Shramic Krushi',
     subtitle: 'B2B Coffee Estate Workforce Management Platform',
@@ -301,15 +328,16 @@ export const PROJECTS: Project[] = [
     overview: 'A B2B platform for managing the workforce of coffee estates in Karnataka, with web and mobile clients on a shared backend.',
     problem: 'Coffee estates need one dependable system to onboard estates, manage their workforce and give each person the right level of access.',
     functionality: [
-      'Workforce management for coffee estates',
+      'Node.js, NestJS and TypeScript backend services and REST APIs',
+      'JWT authentication and access control with Super Admin, Writer and Estate Owner roles',
       'Estate onboarding and account provisioning',
-      'JWT authentication with Super Admin, Writer and Estate Owner roles',
-      'Node.js, NestJS and TypeScript backend services, with background jobs for recovery and consistency checks',
-      'React and Flutter frontend applications',
-      'PostgreSQL with Prisma, and Firebase Cloud Firestore',
+      'Background jobs for recovery and consistency checks',
+      'PostgreSQL with Prisma, and Firebase Cloud Firestore integration',
+      'Unit tests and Firebase Emulator integration tests',
+      'React and Flutter client applications',
     ],
-    contribution: 'Full-stack development across the client apps, backend services, authentication, onboarding, data layer and tests.',
-    technologies: ['React', 'Flutter', 'NestJS', 'Node.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Firestore'],
+    contribution: 'Full-stack development, centred on the backend services, authentication, onboarding, data layer and tests, plus the client apps.',
+    technologies: ['Node.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Firestore', 'React', 'Flutter'],
     visual: 'photo',
     image: IMAGES.coffee,
     linkNote: 'Proprietary product. No public repository or demo.',
@@ -318,7 +346,7 @@ export const PROJECTS: Project[] = [
     id: 'trackbhojan',
     name: 'TrackBhojan',
     subtitle: 'Multi-tenant platform with four connected applications',
-    kind: 'Product',
+    kind: 'Professional · Shramic Networks',
     status: 'In development',
     overview: 'A tenant-aware system built on a business membership model, where one backend serves four separate applications.',
     problem: 'Each business needs its own isolated data and staff, while customers, owners and platform admins each need a different application.',
@@ -356,20 +384,6 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/vikramnairy/SmartEduConnect',
   },
   {
-    id: 'kcet',
-    name: 'KCET Prediction Engine',
-    subtitle: 'Machine learning prediction system',
-    kind: 'AI / ML project',
-    status: 'Completed June 2026',
-    overview: 'A prediction system for KCET (Karnataka Common Entrance Test) built in Python with XGBoost and Scikit-learn.',
-    problem: 'Students preparing for KCET admissions want a data-driven estimate rather than guesswork.',
-    functionality: ['Data preprocessing', 'Machine learning with XGBoost', 'Model training', 'Model evaluation', 'Prediction workflow'],
-    contribution: 'Built the data preprocessing, model training, evaluation and prediction workflow.',
-    technologies: ['Python', 'XGBoost', 'Scikit-learn'],
-    visual: 'ml',
-    linkNote: 'No public repository or demo linked.',
-  },
-  {
     id: 'cuddle',
     name: 'Cuddle and Care',
     subtitle: 'Pet Care Platform',
@@ -405,42 +419,38 @@ export const MORE_WORK = [
 /* Skills                                                              */
 /* ------------------------------------------------------------------ */
 
+/** Ordered by priority for backend, Python, SQL and database roles. Shown on the page and in the resume. */
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'frontend',
-    title: 'Frontend Development',
-    items: ['React.js', 'Flutter', 'HTML5', 'CSS3', 'JavaScript', 'TypeScript'],
-  },
-  {
-    id: 'backend',
-    title: 'Backend Development',
-    items: ['Node.js', 'NestJS', 'Express.js', 'Flask', 'REST APIs', 'JWT', 'Role-Based Access Control', 'Multi-Tenant Architecture'],
+    id: 'languages',
+    title: 'Programming Languages',
+    items: ['Python', 'SQL', 'Java', 'JavaScript', 'TypeScript', 'C', 'C++'],
+    note: 'Data Structures & Algorithms in Java and C++, practised with Striver’s learning resources.',
   },
   {
     id: 'databases',
     title: 'Databases',
-    items: ['PostgreSQL', 'Prisma ORM', 'MongoDB', 'MySQL', 'Firebase Cloud Firestore'],
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase Cloud Firestore', 'Prisma ORM'],
   },
   {
-    id: 'ai',
-    title: 'AI & Machine Learning',
-    items: ['Python', 'XGBoost', 'Scikit-learn', 'Data Preprocessing', 'Model Training', 'Model Evaluation', 'Prediction Systems'],
+    id: 'python-ml',
+    title: 'Python and Machine Learning',
+    items: ['Python', 'XGBoost', 'Scikit-learn', 'Data Preprocessing', 'Model Training', 'Model Evaluation'],
   },
   {
-    id: 'languages',
-    title: 'Programming Languages',
-    items: ['Java', 'C', 'C++', 'JavaScript', 'TypeScript', 'Python', 'SQL'],
-    note: 'Data Structures & Algorithms in Java and C++, practised with Striver’s learning resources.',
+    id: 'backend',
+    title: 'Backend Development',
+    items: ['Node.js', 'NestJS', 'Express.js', 'Flask', 'REST APIs', 'JWT Authentication', 'Role-Based Access Control', 'Multi-Tenant Architecture'],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    items: ['React.js', 'Flutter', 'HTML5', 'CSS3'],
   },
   {
     id: 'tools',
     title: 'Developer Tools',
     items: ['Git', 'GitHub', 'Postman', 'VS Code', 'Linux', 'Docker'],
-  },
-  {
-    id: 'ai-tools',
-    title: 'AI Development Tools',
-    items: ['Kiro AI IDE / Agent'],
   },
 ];
 

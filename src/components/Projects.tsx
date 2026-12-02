@@ -110,7 +110,7 @@ export function Projects() {
               Selected <em>work.</em>
             </>
           }
-          lead="Professional products, an ML system and personal projects across frontend, backend and data. Links appear only where a public repository or deployment exists."
+          lead="A Python machine learning system, backend-heavy professional products and personal full-stack projects. Links appear only where a public repository or deployment exists."
         />
 
         <div className="projects">

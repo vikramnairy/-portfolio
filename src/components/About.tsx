@@ -27,7 +27,7 @@ export function About() {
               <ResponsiveImage image={IMAGES.code} sizes="(min-width: 960px) 40vw, 92vw" />
             </ImageReveal>
             <Reveal className="about__quote" delay={0.2}>
-              <p className="serif">“{PERSONAL_INFO.summary}”</p>
+              <p className="serif">“{PERSONAL_INFO.quote}”</p>
             </Reveal>
           </div>
 

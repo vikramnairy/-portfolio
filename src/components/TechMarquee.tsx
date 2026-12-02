@@ -1,6 +1,6 @@
 import './TechMarquee.css';
 
-const ITEMS = ['React.js', 'TypeScript', 'Node.js', 'NestJS', 'Flutter', 'PostgreSQL', 'Prisma', 'MongoDB', 'Firebase', 'REST APIs', 'Python', 'XGBoost'];
+const ITEMS = ['Python', 'SQL', 'PostgreSQL', 'Node.js', 'NestJS', 'TypeScript', 'REST APIs', 'MySQL', 'MongoDB', 'Prisma', 'Firebase', 'XGBoost', 'React.js', 'Flutter'];
 
 /** Slow, continuous band of technologies. Pauses on hover and for reduced-motion users. */
 export function TechMarquee() {

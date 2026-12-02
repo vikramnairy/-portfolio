@@ -10,9 +10,9 @@ const LINES: Token[][] = [
   [{ t: '  name', c: 'key' }, { t: ': ', c: 'punc' }, { t: '"Vikram Nairy"', c: 'str' }, { t: ',', c: 'punc' }],
   [{ t: '  role', c: 'key' }, { t: ': ', c: 'punc' }, { t: '"Full Stack Engineer"', c: 'str' }, { t: ',', c: 'punc' }],
   [{ t: '  interests', c: 'key' }, { t: ': [', c: 'punc' }],
-  [{ t: '    "Frontend Development"', c: 'str' }, { t: ',', c: 'punc' }],
   [{ t: '    "Backend Development"', c: 'str' }, { t: ',', c: 'punc' }],
-  [{ t: '    "AI & Machine Learning"', c: 'str' }],
+  [{ t: '    "Python & SQL"', c: 'str' }, { t: ',', c: 'punc' }],
+  [{ t: '    "Database Systems"', c: 'str' }],
   [{ t: '  ]', c: 'punc' }],
   [{ t: '};', c: 'punc' }],
 ];

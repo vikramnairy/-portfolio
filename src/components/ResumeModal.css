@@ -108,7 +108,16 @@
 
 .rp-section {
   margin-top: 1.1rem;
-  break-inside: avoid-page;
+}
+
+/* Sections may split across pages between entries; headings stay with what follows. */
+.rp-section h2 {
+  break-after: avoid;
+}
+
+.rp-skills div,
+.resume-paper li {
+  break-inside: avoid;
 }
 
 .rp-section h2 {
@@ -184,6 +193,16 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+.rp-tech {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: #4a4a4a;
+}
+
+.rp-note {
+  color: #4a4a4a;
 }
 
 /* ---------------- Print: only the resume ---------------- */

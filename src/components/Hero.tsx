@@ -96,9 +96,16 @@ export function Hero({ onOpenResume }: HeroProps) {
             <MaskedWords text={PERSONAL_INFO.heroHeading} delay={0.15} emphasise={['Vikram', 'Nairy.']} />
           </h1>
 
-          <m.p className="hero__headline" {...fadeUp(0.55)}>
-            {PERSONAL_INFO.heroHeadline.map((line) => (
-              <span key={line}>{line}</span>
+          <m.p className="hero__headline" aria-label={PERSONAL_INFO.title} {...fadeUp(0.55)}>
+            {PERSONAL_INFO.headlineParts.map((part, i) => (
+              <Fragment key={part}>
+                {i > 0 && (
+                  <span className="hero__headline-sep" aria-hidden="true">
+                    |
+                  </span>
+                )}
+                <span className={`hero__headline-part${i === 1 ? ' is-area' : i > 1 ? ' is-skill' : ''}`}>{part}</span>
+              </Fragment>
             ))}
           </m.p>
 

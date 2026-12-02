@@ -1,6 +1,6 @@
 # Vikram Nairy — Portfolio
 
-Personal portfolio of **Vikram Nairy**, Software Engineer and Full Stack Developer (Full Stack Engineer at Shramic Networks Private Limited).
+Personal portfolio of **Vikram Nairy**, Software Engineer focused on backend development, Python, SQL and database systems (Full Stack Engineer at Shramic Networks Private Limited).
 
 It is a single-page site with a warm editorial design. Sections: hero with portrait, about, an animated "how I build" request-lifecycle and ML-workflow diagram, experience timeline, skills, project showcase, education and certifications, and contact. A printable resume is generated from the same data.
 

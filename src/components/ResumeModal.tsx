@@ -10,6 +10,9 @@ interface ResumeModalProps {
 
 const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 
+/** Professional products already described under the Shramic Networks role, so not repeated as projects. */
+const COVERED_IN_EXPERIENCE = new Set(['shramic-krushi', 'trackbhojan']);
+
 /**
  * Resume generated from portfolio data. Rendered as a modal on screen and
  * as a clean black-on-white document when printed / saved as PDF.
@@ -98,6 +101,8 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                 <span aria-hidden="true">·</span>
                 <a href={contact.linkedin}>{stripProtocol(contact.linkedin)}</a>
                 <span aria-hidden="true">·</span>
+                <a href={contact.portfolio}>{stripProtocol(contact.portfolio)}</a>
+                <span aria-hidden="true">·</span>
                 <span>{PERSONAL_INFO.location}</span>
               </p>
             </header>
@@ -105,6 +110,21 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
             <section className="rp-section">
               <h2>Summary</h2>
               <p>{PERSONAL_INFO.summary}</p>
+            </section>
+
+            <section className="rp-section">
+              <h2>Technical Skills</h2>
+              <dl className="rp-skills">
+                {SKILL_GROUPS.map((g) => (
+                  <div key={g.id}>
+                    <dt>{g.title}</dt>
+                    <dd>
+                      {g.items.join(', ')}
+                      {g.note && <span className="rp-note"> ({g.note.replace(/\.$/, '')})</span>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </section>
 
             <section className="rp-section">
@@ -131,17 +151,18 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                     {exp.alsoBuilding && (
                       <li>
                         {exp.alsoBuilding.name} ({exp.alsoBuilding.status}): {exp.alsoBuilding.summary}{' '}
-                        {exp.alsoBuilding.points.join(', ')}. {exp.alsoBuilding.technologies.join(', ')}.
+                        {exp.alsoBuilding.points.join(', ')}. Built with {exp.alsoBuilding.technologies.join(', ')}.
                       </li>
                     )}
                   </ul>
+                  <p className="rp-tech">Technologies: {exp.technologies.join(', ')}</p>
                 </div>
               ))}
             </section>
 
             <section className="rp-section">
               <h2>Projects</h2>
-              {PROJECTS.filter((p) => p.id !== 'shramic-krushi' && p.id !== 'trackbhojan').map((p) => (
+              {PROJECTS.filter((p) => !COVERED_IN_EXPERIENCE.has(p.id)).map((p) => (
                 <div key={p.id} className="rp-entry">
                   <div className="rp-entry__head">
                     <h3>
@@ -150,22 +171,14 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                     </h3>
                     {p.githubUrl && <a href={p.githubUrl}>{stripProtocol(p.githubUrl)}</a>}
                   </div>
-                  <p className="rp-entry__sub">{p.technologies.join(' · ')}</p>
-                  <p>{p.functionality.join(', ')}.</p>
+                  <ul>
+                    {p.functionality.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                  <p className="rp-tech">Technologies: {p.technologies.join(', ')}</p>
                 </div>
               ))}
-            </section>
-
-            <section className="rp-section">
-              <h2>Skills</h2>
-              <dl className="rp-skills">
-                {SKILL_GROUPS.map((g) => (
-                  <div key={g.id}>
-                    <dt>{g.title}</dt>
-                    <dd>{g.items.join(', ')}</dd>
-                  </div>
-                ))}
-              </dl>
             </section>
 
             <section className="rp-section">
